@@ -14,7 +14,10 @@
     "db:generate": "pnpm --filter api db:generate",
     "db:migrate": "pnpm --filter api db:migrate",
     "db:push": "pnpm --filter api db:push",
-    "ci:checks": "pnpm build:shared && pnpm typecheck"
+    "ci:checks": "pnpm ci:shared && pnpm ci:api && pnpm ci:web",
+    "ci:shared": "pnpm build:shared && pnpm --filter @infinitelove/shared typecheck",
+    "ci:api": "pnpm --filter api typecheck",
+    "ci:web": "pnpm --filter web typecheck"
   },
   "devDependencies": {
     "prettier": "^3.3.3",

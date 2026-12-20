@@ -1,10 +1,67 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
   "tasks": {
-    "//#ci:checks": {
+    "//#ci:shared": {
       "tags": [
         "ci",
         "ci:cpus:8"
+      ],
+      "inputs": [
+        "packages/shared/**",
+        "tsconfig.base.json",
+        "package.json",
+        "turbo.json",
+        "vercel.json",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
+        "!**/node_modules/**",
+        "!**/dist/**"
+      ],
+      "outputs": [
+        "packages/shared/dist/**"
+      ]
+    },
+    "//#ci:api": {
+      "tags": [
+        "ci",
+        "ci:cpus:8"
+      ],
+      "inputs": [
+        "apps/api/**",
+        "apps/web/src/lib/api.ts",
+        "tsconfig.base.json",
+        "package.json",
+        "turbo.json",
+        "vercel.json",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
+        "!**/node_modules/**",
+        "!**/dist/**"
+      ],
+      "dependsOn": [
+        "//#ci:shared"
+      ]
+    },
+    "//#ci:web": {
+      "tags": [
+        "ci",
+        "ci:cpus:8"
+      ],
+      "inputs": [
+        "apps/web/**",
+        "apps/api/src/routes/**",
+        "apps/api/src/index.ts",
+        "tsconfig.base.json",
+        "package.json",
+        "turbo.json",
+        "vercel.json",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
+        "!**/node_modules/**",
+        "!**/dist/**"
+      ],
+      "dependsOn": [
+        "//#ci:shared"
       ]
     }
   }

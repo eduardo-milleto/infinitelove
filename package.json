@@ -13,11 +13,13 @@
     "seed": "pnpm --filter api seed",
     "db:generate": "pnpm --filter api db:generate",
     "db:migrate": "pnpm --filter api db:migrate",
-    "db:push": "pnpm --filter api db:push"
+    "db:push": "pnpm --filter api db:push",
+    "ci:checks": "pnpm build:shared && pnpm typecheck"
   },
   "devDependencies": {
-    "typescript": "^5.6.3",
-    "prettier": "^3.3.3"
+    "prettier": "^3.3.3",
+    "turbo": "2.11.17",
+    "typescript": "^5.6.3"
   },
   "engines": {
     "node": ">=20.11.0",
@@ -28,7 +30,9 @@
       "drizzle-orm": "^0.45.2"
     },
     "peerDependencyRules": {
-      "ignoreMissing": ["zod"],
+      "ignoreMissing": [
+        "zod"
+      ],
       "allowedVersions": {
         "zod": "*"
       }
